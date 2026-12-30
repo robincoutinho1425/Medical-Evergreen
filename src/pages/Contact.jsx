@@ -34,36 +34,36 @@ export default function Contact() {
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
           <div className="lg:col-span-5 flex flex-col gap-gutter-md">
-            <div className="bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-md">
+            <div className="bg-light-primary border border-light-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-md">
               <div className="flex items-start gap-gutter-sm">
-                <Icon name="location_on" className="text-light-primary text-[24px]" />
+                <Icon name="location_on" className="text-light-on-primary text-[24px]" />
                 <div>
-                  <h2 className="font-title text-title-md text-light-on-surface">Store Location</h2>
-                  <p className="font-body text-body-md text-light-on-surface-variant">
+                  <h2 className="font-title text-title-md text-light-on-primary">Store Location</h2>
+                  <p className="font-body text-body-md text-light-on-primary-container">
                     420 Meadowbrook Ave, Suite 100, Medical District
                   </p>
                 </div>
               </div>
               <div className="flex items-start gap-gutter-sm">
-                <Icon name="schedule" className="text-light-primary text-[24px]" />
+                <Icon name="schedule" className="text-light-on-primary text-[24px]" />
                 <div>
-                  <h2 className="font-title text-title-md text-light-on-surface">Operating Hours</h2>
-                  <p className="font-body text-body-md text-light-on-surface-variant">
+                  <h2 className="font-title text-title-md text-light-on-primary">Operating Hours</h2>
+                  <p className="font-body text-body-md text-light-on-primary-container">
                     Mon–Sat: 8:00 AM – 10:00 PM
                   </p>
-                  <p className="font-body text-body-md text-light-on-surface-variant">
+                  <p className="font-body text-body-md text-light-on-primary-container">
                     Sunday: 9:00 AM – 6:00 PM
                   </p>
                 </div>
               </div>
               <div className="flex items-start gap-gutter-sm">
-                <Icon name="call" className="text-light-primary text-[24px]" />
+                <Icon name="call" className="text-light-on-primary text-[24px]" />
                 <div>
-                  <h2 className="font-title text-title-md text-light-on-surface">Pharmacist Hotline</h2>
-                  <p className="font-mono text-mono-md tabular-nums text-light-on-surface">
+                  <h2 className="font-title text-title-md text-light-on-primary">Pharmacist Hotline</h2>
+                  <p className="font-mono text-mono-md tabular-nums text-light-on-primary">
                     (555) 234-8910
                   </p>
-                  <p className="font-body text-body-md text-light-on-surface-variant">
+                  <p className="font-body text-body-md text-light-on-primary-container">
                     pharmacist@evergreenmedical.org
                   </p>
                 </div>

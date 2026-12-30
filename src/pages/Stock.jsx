@@ -77,26 +77,26 @@ export default function Stock() {
   const modeButtonClass = (active) =>
     `px-gutter-md py-gutter-xs rounded font-label text-label-md transition-colors duration-state-change ${
       active
-        ? 'bg-light-primary text-light-on-primary'
+        ? 'bg-light-on-primary text-light-primary'
         : 'text-light-on-surface-variant hover:text-light-on-surface'
     }`;
 
   const viewButtonClass = (active) =>
     `inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded font-label text-label-md transition-colors duration-state-change ${
       active
-        ? 'bg-light-primary text-light-on-primary'
+        ? 'bg-light-on-primary text-light-primary'
         : 'text-light-on-surface-variant hover:text-light-on-surface'
     }`;
 
   return (
     <div className="py-gutter-xl px-gutter-md md:px-gutter-lg">
       <div className="max-w-7xl mx-auto flex flex-col gap-gutter-lg">
-        <div className="bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-lg flex flex-col lg:flex-row lg:items-center justify-between gap-gutter-md">
+        <div className="bg-light-primary border border-light-outline-variant rounded p-gutter-lg flex flex-col lg:flex-row lg:items-center justify-between gap-gutter-md">
           <div>
-            <h1 className="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface">
+            <h1 className="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-primary">
               Live Medical Stock &amp; Batch Inventory
             </h1>
-            <p className="font-body text-body-md text-light-on-surface-variant text-balance">
+            <p className="font-body text-body-md text-light-on-primary-container text-balance">
               Frontend-simulated live database view showing medicines, vaccines, tablets, and medical
               supplies with manufacturer, manufacture date, and expiry date.
             </p>
@@ -130,7 +130,7 @@ export default function Stock() {
               type="button"
               onClick={handleSync}
               disabled={syncing}
-              className="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm min-h-[40px] rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change disabled:opacity-60 disabled:cursor-not-allowed"
+              className="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm min-h-[40px] rounded bg-light-on-primary text-light-primary font-label text-label-lg hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change disabled:opacity-60 disabled:cursor-not-allowed"
             >
               <Icon name="sync" className={`text-[18px] ${syncing ? 'animate-spin' : ''}`} />
               <span>{syncing ? 'Fetching DB...' : 'Sync Live Stock'}</span>

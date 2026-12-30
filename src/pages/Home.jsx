@@ -53,27 +53,27 @@ export default function Home() {
 
   return (
     <>
-      <section className="bg-light-surface-container-lowest border-b border-light-outline-variant py-section px-gutter-md md:px-gutter-lg">
+      <section className="bg-light-primary py-section px-gutter-md md:px-gutter-lg">
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
           <div className="lg:col-span-6 flex flex-col gap-gutter-lg animate-fade-up">
             <div className="flex flex-wrap items-center gap-gutter-sm">
               <span
                 role="status"
-                className="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm"
+                className="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm"
               >
-                <span className="w-2 h-2 rounded-full bg-on-success-container animate-live-dot" aria-hidden="true" />
+                <span className="w-2 h-2 rounded-full bg-light-on-primary-container animate-live-dot" aria-hidden="true" />
                 Live Inventory Connected
               </span>
-              <span className="font-mono text-mono-sm text-light-on-surface-variant">
+              <span className="font-mono text-mono-sm text-light-on-primary-container">
                 Updated {lastSync.slice(0, 10)}
               </span>
             </div>
 
-            <h1 className="font-headline text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance">
+            <h1 className="font-headline text-display-lg-mobile md:text-display-lg text-light-on-primary text-balance">
               Clinical Pharmacy with Verified Live Stock
             </h1>
 
-            <p className="font-body text-body-lg text-light-on-surface-variant text-pretty max-w-prose">
+            <p className="font-body text-body-lg text-light-on-primary-container text-pretty max-w-prose">
               Check real-time availability of medicines, cold-chain vaccines, tablets, and medical
               supplies—complete with manufacturer, manufacture date, and expiry verification before
               you visit.
@@ -108,14 +108,14 @@ export default function Home() {
             <div className="flex flex-wrap items-center gap-gutter-md">
               <Link
                 to="/stock"
-                className="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm min-h-[40px] rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container active:scale-[0.98] transition-all duration-150"
+                className="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm min-h-[40px] rounded bg-light-on-primary text-light-primary font-label text-label-lg hover:bg-light-primary-container active:scale-[0.98] transition-all duration-150"
               >
                 <Icon name="inventory_2" className="text-[18px]" />
                 Open Full Stock Catalog
               </Link>
               <Link
                 to="/contact"
-                className="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-[40px] rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-primary font-label text-label-lg hover:bg-light-surface-container-low hover:border-light-primary active:scale-[0.98] transition-all duration-150"
+                className="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-[40px] rounded border border-light-on-primary bg-transparent text-light-on-primary font-label text-label-lg hover:bg-light-primary-container active:scale-[0.98] transition-all duration-150"
               >
                 Contact Pharmacist
               </Link>
