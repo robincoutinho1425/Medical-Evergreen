@@ -1,58 +1,39 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useStock } from '../context/StockContext';
 import Icon from '../components/Icon';
 import SmartImage from '../components/SmartImage';
 import StatusBadge from '../components/StatusBadge';
-
-const categoryCards = [
-  {
-    to: '/stock?cat=Medicines',
-    title: 'Medicines & Syrups',
-    icon: 'medication',
-    text: 'Liquid formulations, antibiotics, and prescription therapeutics.',
-  },
-  {
-    to: '/stock?cat=Vaccines',
-    title: 'Vaccines & Cold-Chain',
-    icon: 'vaccines',
-    text: '2°C–8°C temperature-logged immunization vials and boosters.',
-  },
-  {
-    to: '/stock?cat=Tablets',
-    title: 'Tablets & Capsules',
-    icon: 'pill',
-    text: 'Oral prescription and OTC strips with verified batch dates.',
-  },
-  {
-    to: '/stock?cat=Supplies',
-    title: 'Medical Supplies',
-    icon: 'medical_services',
-    text: 'Diagnostics, sterile consumables, and clinical care kits.',
-  },
-];
-
-const stats = [
-  { value: '148', label: 'Active Batches' },
-  { value: '24', label: 'Cold-Chain Vaccines' },
-  { value: '100%', label: 'Expiry Verified' },
-];
+import { pharmacy } from '../data/pharmacy';
 
 export default function Home() {
   const { items, lastSync } = useStock();
   const navigate = useNavigate();
-  const [query, setQuery] = useState('');
+  const [priceQuery, setPriceQuery] = useState('');
 
-  const handleSearch = (event) => {
-    event.preventDefault();
-    const trimmed = query.trim();
-    navigate(trimmed ? `/stock?q=${encodeURIComponent(trimmed)}` : '/stock');
-  };
+  useEffect(() => {
+    const hash = window.location.hash;
+    if (hash) {
+      const id = hash.replace('#', '');
+      const el = document.getElementById(id);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+  }, []);
+
+  const filteredPrices = pharmacy.prices.filter(
+    (item) =>
+      item.name.toLowerCase().includes(priceQuery.toLowerCase()) ||
+      item.company.toLowerCase().includes(priceQuery.toLowerCase())
+  );
 
   const preview = items.slice(0, 4);
+  const mapUrl = `https://maps.google.com/maps?q=${encodeURIComponent(pharmacy.address)}&output=embed`;
 
   return (
     <>
+      {/* First screen */}
       <section className="bg-light-primary py-section px-gutter-md md:px-gutter-lg">
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
           <div className="lg:col-span-6 flex flex-col gap-gutter-lg animate-fade-up">
@@ -70,56 +51,24 @@ export default function Home() {
             </div>
 
             <h1 className="font-headline text-display-lg-mobile md:text-display-lg text-light-on-primary text-balance">
-              Clinical Pharmacy with Verified Live Stock
+              {pharmacy.name}
             </h1>
-
-            <p className="font-body text-body-lg text-light-on-primary-container text-pretty max-w-prose">
-              Check real-time availability of medicines, cold-chain vaccines, tablets, and medical
-              supplies—complete with manufacturer, manufacture date, and expiry verification before
-              you visit.
+            <p className="font-mono text-mono-sm text-light-on-primary-container">
+              Drug Licence: {pharmacy.licenceNumber}
             </p>
-
-            <form
-              onSubmit={handleSearch}
-              className="bg-light-surface border border-light-outline-variant rounded p-gutter-md flex flex-col sm:flex-row gap-gutter-sm transition-colors duration-200 focus-within:border-light-primary"
+            <p className="font-body text-body-lg text-light-on-primary-container text-pretty max-w-prose">
+              {pharmacy.address}
+            </p>
+            <a
+              href={`tel:${pharmacy.phone}`}
+              className="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-[44px] rounded bg-light-on-primary text-light-primary font-label text-label-lg hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-all duration-150 w-full sm:w-auto"
             >
-              <div className="relative flex-1 flex items-center">
-                <Icon
-                  name="search"
-                  className="text-light-on-surface-variant text-[20px] absolute left-3 pointer-events-none"
-                />
-                <input
-                  type="search"
-                  value={query}
-                  onChange={(event) => setQuery(event.target.value)}
-                  placeholder="Search medicine, vaccine, or manufacturer..."
-                  aria-label="Search live medical stock"
-                  className="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest pl-10 pr-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none transition-colors duration-150"
-                />
-              </div>
-              <button
-                type="submit"
-                className="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-[40px] rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-all duration-150"
-              >
-                Check Stock
-              </button>
-            </form>
-
-            <div className="flex flex-wrap items-center gap-gutter-md">
-              <Link
-                to="/stock"
-                className="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm min-h-[40px] rounded bg-light-on-primary text-light-primary font-label text-label-lg hover:bg-light-primary-container active:scale-[0.98] transition-all duration-150"
-              >
-                <Icon name="inventory_2" className="text-[18px]" />
-                Open Full Stock Catalog
-              </Link>
-              <Link
-                to="/contact"
-                className="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-[40px] rounded border border-light-on-primary bg-transparent text-light-on-primary font-label text-label-lg hover:bg-light-primary-container active:scale-[0.98] transition-all duration-150"
-              >
-                Contact Pharmacist
-              </Link>
-            </div>
+              <Icon name="call" className="text-[18px]" />
+              Call {pharmacy.phone}
+            </a>
+            <p className="font-body text-body-md text-light-on-primary-container">
+              {pharmacy.openingTimes}
+            </p>
           </div>
 
           <div
@@ -128,61 +77,52 @@ export default function Home() {
           >
             <div className="group border border-light-outline-variant rounded overflow-hidden bg-light-surface-container-low">
               <SmartImage
-                src="https://lh3.googleusercontent.com/aida/ALJJyrAiHXrKB3DV1hekaKVvfdDaUj3TVOXezJlOsK4zzyxCcTTx-BWiErPt_vSZiGR-RtxQ0eBX1aXEG1ZvuUWr7m3NR94t1WZ22N--N9V0FoSC65ujb-1qhzKz7HbusjjjDz0MFEdYZg7pZ_8O3AVoCr8_Xnc8JonnDd3U0EKvfDbayYeHDCPvWF5Sd8X1elh4_Ks3Qz_euNWyuv-7akuowThtEWC_LGQiq-QW91ntJShjhgt9BVeCZlX1"
+                src={pharmacy.heroImage}
                 fallback="/images/home-hero.svg"
-                alt="Evergreen Medical clinical pharmacy interior with organized medicine shelves"
+                alt={`${pharmacy.name} clinical pharmacy interior with organized medicine shelves`}
                 className="w-full h-72 md:h-80 object-cover group-hover:scale-[1.03] transition-transform duration-300"
               />
-            </div>
-            <div className="grid grid-cols-3 gap-gutter-md">
-              {stats.map((stat) => (
-                <div
-                  key={stat.label}
-                  className="bg-light-surface border border-light-outline-variant rounded p-gutter-md hover:-translate-y-0.5 hover:border-light-primary transition-all duration-200"
-                >
-                  <p className="font-mono text-title-lg tabular-nums text-light-primary">{stat.value}</p>
-                  <p className="font-body text-body-md text-light-on-surface-variant">{stat.label}</p>
-                </div>
-              ))}
             </div>
           </div>
         </div>
       </section>
 
-      <section className="py-section px-gutter-md md:px-gutter-lg animate-fade-up">
+      {/* Stock */}
+      <section id="stock" className="scroll-mt-24 py-section px-gutter-md md:px-gutter-lg">
         <div className="max-w-7xl mx-auto flex flex-col gap-gutter-lg">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-md">
             <div>
-              <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface">
-                Browse by Stock Category
+              <h2 className="font-headline text-headline-md text-light-on-surface">
+                Stock Snapshot
               </h2>
               <p className="font-body text-body-md text-light-on-surface-variant">
-                Select a department to inspect live quantities, manufacturers, and batch expiry dates.
+                Browse categories below. Open the full stock catalogue for live batch details.
               </p>
             </div>
             <Link
               to="/stock"
-              className="group font-label text-label-lg text-light-primary hover:underline inline-flex items-center gap-gutter-xs self-start sm:self-auto"
+              className="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm min-h-[40px] rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-primary font-label text-label-lg hover:bg-light-surface-container-low hover:border-light-primary transition-all duration-150"
             >
-              <span>View all categories</span>
-              <Icon
-                name="arrow_forward"
-                className="text-[18px] group-hover:translate-x-0.5 transition-transform duration-150"
-              />
+              <span>View stock</span>
+              <Icon name="arrow_forward" className="text-[16px]" />
             </Link>
           </div>
 
+          <p className="font-mono text-mono-sm text-light-on-surface-variant">
+            Last updated: {pharmacy.lastUpdated}
+          </p>
+
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch">
-            {categoryCards.map((category) => (
+            {pharmacy.categories.map((category) => (
               <Link
-                key={category.title}
-                to={category.to}
+                key={category.value}
+                to={`/stock?cat=${category.value}`}
                 className="group h-full bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-lg flex flex-col justify-between gap-gutter-md hover:-translate-y-0.5 hover:border-light-primary hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-all duration-200"
               >
                 <header className="flex items-center justify-between gap-gutter-sm">
-                  <h3 className="font-title text-title-md text-light-on-surface">{category.title}</h3>
+                  <h3 className="font-title text-title-md text-light-on-surface">{category.label}</h3>
                   <Icon
-                    name={category.icon}
+                    name={category.value}
                     className="text-light-primary text-[22px] group-hover:scale-110 transition-transform duration-200"
                   />
                 </header>
@@ -190,73 +130,248 @@ export default function Home() {
               </Link>
             ))}
           </div>
+
+          <div className="mt-gutter-lg">
+            <h3 className="font-title text-title-md text-light-on-surface mb-gutter-sm">
+              Recent Stock
+            </h3>
+            {preview.length === 0 ? (
+              <div className="bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-xl text-center font-body text-body-md text-light-on-surface-variant">
+                No stock items available.
+              </div>
+            ) : (
+              <div className="bg-light-surface-container-lowest border border-light-outline-variant rounded overflow-x-auto">
+                <table className="w-full min-w-[720px] text-left border-collapse">
+                  <thead className="bg-light-surface-container border-b border-light-outline-variant">
+                    <tr>
+                      <th scope="col" className="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-variant">
+                        Item &amp; Category
+                      </th>
+                      <th scope="col" className="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-variant">
+                        Company
+                      </th>
+                      <th scope="col" className="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-variant">
+                        Exp. Date
+                      </th>
+                      <th scope="col" className="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-variant">
+                        Status
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-light-outline-variant">
+                    {preview.map((item) => (
+                      <tr
+                        key={item.id}
+                        className="hover:bg-light-surface-container-low transition-colors duration-state-change"
+                      >
+                        <td className="px-gutter-md py-gutter-sm">
+                          <div className="font-title text-title-md text-light-on-surface">{item.name}</div>
+                          <div className="font-body text-body-md text-light-on-surface-variant">
+                            {item.category}
+                          </div>
+                        </td>
+                        <td className="px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface-variant">
+                          {item.company}
+                        </td>
+                        <td className="px-gutter-md py-gutter-sm font-mono text-mono-sm text-light-on-surface">
+                          {item.exp}
+                        </td>
+                        <td className="px-gutter-md py-gutter-sm">
+                          <StatusBadge status={item.status} />
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
+          </div>
         </div>
       </section>
 
-      <section className="pb-section px-gutter-md md:px-gutter-lg">
-        <div className="max-w-7xl mx-auto flex flex-col gap-gutter-md">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm">
-            <div>
-              <h2 className="font-headline text-headline-md text-light-on-surface">Recent Stock Snapshot</h2>
-              <p className="font-body text-body-md text-light-on-surface-variant">
-                Sample live records from our pharmacy inventory. Open the Stock page for full filtering
-                and staff sync.
-              </p>
-            </div>
-            <Link
-              to="/stock"
-              className="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm min-h-[40px] rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-primary font-label text-label-lg hover:bg-light-surface-container-low transition-colors duration-state-change self-start sm:self-auto"
-            >
-              Inspect Full Table
-            </Link>
+      {/* Prices */}
+      <section id="prices" className="scroll-mt-24 py-section px-gutter-md md:px-gutter-lg">
+        <div className="max-w-7xl mx-auto flex flex-col gap-gutter-lg">
+          <div>
+            <h2 className="font-headline text-headline-md text-light-on-surface">
+              Hospital Pharmacy Price List
+            </h2>
+            <p className="font-body text-body-md text-light-on-surface-variant">
+              Prices in Indian Rupees (₹). Search by medicine name or company.
+            </p>
           </div>
 
-          <div className="bg-light-surface-container-lowest border border-light-outline-variant rounded overflow-x-auto">
-            <table className="w-full min-w-[720px] text-left border-collapse">
-              <thead className="bg-light-surface-container border-b border-light-outline-variant">
-                <tr>
-                  <th scope="col" className="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-variant">
-                    Item &amp; Category
-                  </th>
-                  <th scope="col" className="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-variant">
-                    Company / Manufacturer
-                  </th>
-                  <th scope="col" className="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-variant">
-                    Mfg. Date
-                  </th>
-                  <th scope="col" className="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-variant">
-                    Exp. Date
-                  </th>
-                  <th scope="col" className="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-variant">
-                    Status
-                  </th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-light-outline-variant">
-                {preview.map((item) => (
-                  <tr key={item.id} className="hover:bg-light-surface-container-low">
-                    <td className="px-gutter-md py-gutter-sm">
-                      <div className="font-title text-title-md text-light-on-surface">{item.name}</div>
-                      <div className="font-body text-body-md text-light-on-surface-variant">
-                        {item.category}
+          <div className="relative flex-1 flex items-center">
+            <Icon name="search" className="text-light-on-surface-variant text-[20px] absolute left-3 pointer-events-none" />
+            <input
+              type="search"
+              value={priceQuery}
+              onChange={(event) => setPriceQuery(event.target.value)}
+              placeholder="Search medicine name or company..."
+              aria-label="Search price list"
+              className="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest pl-10 pr-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none"
+            />
+          </div>
+
+          <p className="font-mono text-mono-sm text-light-on-surface-variant">
+            Last updated: {pharmacy.lastUpdated}
+          </p>
+
+          {filteredPrices.length === 0 ? (
+            <div className="bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-xl text-center font-body text-body-md text-light-on-surface-variant">
+              No medicines found
+            </div>
+          ) : (
+            <>
+              <div className="md:hidden space-y-gutter-sm">
+                {filteredPrices.map((item, index) => (
+                  <div
+                    key={index}
+                    className="bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-md"
+                  >
+                    <div className="font-title text-title-md text-light-on-surface">{item.name}</div>
+                    <div className="grid grid-cols-2 gap-gutter-sm mt-gutter-sm">
+                      <div>
+                        <p className="font-label text-label-sm text-light-on-surface-variant">Strength / Pack</p>
+                        <p className="font-body text-body-md text-light-on-surface">{item.strengthPack}</p>
                       </div>
-                    </td>
-                    <td className="px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface-variant">
-                      {item.company}
-                    </td>
-                    <td className="px-gutter-md py-gutter-sm font-mono text-mono-md tabular-nums text-light-on-surface">
-                      {item.mfg}
-                    </td>
-                    <td className="px-gutter-md py-gutter-sm font-mono text-mono-md tabular-nums text-light-on-surface">
-                      {item.exp}
-                    </td>
-                    <td className="px-gutter-md py-gutter-sm">
-                      <StatusBadge status={item.status} />
-                    </td>
-                  </tr>
+                      <div>
+                        <p className="font-label text-label-sm text-light-on-surface-variant">Company</p>
+                        <p className="font-body text-body-md text-light-on-surface">{item.company}</p>
+                      </div>
+                      <div>
+                        <p className="font-label text-label-sm text-light-on-surface-variant">Price (₹)</p>
+                        <p className="font-mono text-mono-sm text-light-primary">{item.price}</p>
+                      </div>
+                    </div>
+                  </div>
                 ))}
-              </tbody>
-            </table>
+              </div>
+
+              <div className="hidden md:block overflow-x-auto">
+                <table className="w-full min-w-[720px] text-left border-collapse">
+                  <thead className="bg-light-surface-container border-b border-light-outline-variant">
+                    <tr>
+                      <th scope="col" className="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-variant">
+                        Medicine Name
+                      </th>
+                      <th scope="col" className="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-variant">
+                        Strength / Pack
+                      </th>
+                      <th scope="col" className="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-variant">
+                        Company
+                      </th>
+                      <th scope="col" className="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-variant text-right">
+                        Price (₹)
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-light-outline-variant">
+                    {filteredPrices.map((item, index) => (
+                      <tr
+                        key={index}
+                        className="hover:bg-light-surface-container-low transition-colors duration-state-change"
+                      >
+                        <td className="px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface">
+                          {item.name}
+                        </td>
+                        <td className="px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface">
+                          {item.strengthPack}
+                        </td>
+                        <td className="px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface">
+                          {item.company}
+                        </td>
+                        <td className="px-gutter-md py-gutter-sm font-mono text-mono-sm text-light-primary text-right">
+                          {item.price}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </>
+          )}
+        </div>
+      </section>
+
+      {/* Contact */}
+      <section id="contact" className="scroll-mt-24 py-section px-gutter-md md:px-gutter-lg">
+        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+          <div className="lg:col-span-5 flex flex-col gap-gutter-md">
+            <div className="bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-md">
+              <div className="flex items-start gap-gutter-sm">
+                <Icon name="call" className="text-light-primary text-[24px]" />
+                <div>
+                  <h2 className="font-title text-title-md text-light-on-surface">Phone</h2>
+                  <p className="font-body text-body-md text-light-on-surface-variant">
+                    {pharmacy.phone}
+                  </p>
+                </div>
+              </div>
+              <div className="flex items-start gap-gutter-sm">
+                <a
+                  href={`https://wa.me/${pharmacy.whatsapp}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-start gap-gutter-sm"
+                >
+                  <Icon name="sms" className="text-light-primary text-[24px] shrink-0" />
+                  <div>
+                    <h2 className="font-title text-title-md text-light-on-surface">WhatsApp</h2>
+                    <p className="font-body text-body-md text-light-on-surface-variant">
+                      Chat with the pharmacist
+                    </p>
+                  </div>
+                </a>
+              </div>
+              <div className="flex items-start gap-gutter-sm">
+                <Icon name="schedule" className="text-light-primary text-[24px]" />
+                <div>
+                  <h2 className="font-title text-title-md text-light-on-surface">Opening Timings</h2>
+                  <p className="font-body text-body-md text-light-on-surface-variant">
+                    {pharmacy.openingTimes}
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div className="flex items-center gap-gutter-sm">
+              <a
+                href={`tel:${pharmacy.phone}`}
+                className="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-[44px] rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-all duration-150 w-full sm:w-auto"
+              >
+                <Icon name="call" className="text-[18px]" />
+                Call Now
+              </a>
+              <a
+                href={`https://wa.me/${pharmacy.whatsapp}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-[44px] rounded bg-light-secondary text-light-on-secondary font-label text-label-lg hover:bg-light-secondary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-all duration-150 w-full sm:w-auto"
+              >
+                <Icon name="sms" className="text-[18px]" />
+                WhatsApp
+              </a>
+            </div>
+          </div>
+
+          <div className="lg:col-span-7 bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-lg">
+            <h2 className="font-headline text-headline-md text-light-on-surface mb-gutter-md">
+              Location
+            </h2>
+            <p className="font-body text-body-md text-light-on-surface-variant mb-gutter-md">
+              {pharmacy.address}
+            </p>
+            <div className="aspect-video w-full rounded border border-light-outline-variant bg-light-surface-container-low overflow-hidden">
+              <iframe
+                title="Pharmacy location"
+                src={mapUrl}
+                allowFullScreen
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                className="w-full h-full"
+              />
+            </div>
           </div>
         </div>
       </section>

@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { pharmacy } from '../data/pharmacy';
 
 export default function Footer() {
   return (
@@ -7,9 +8,14 @@ export default function Footer() {
         <div className="flex flex-col gap-gutter-xs">
           <span className="font-headline text-title-md text-light-on-primary">Evergreen Medical</span>
           <p className="font-body text-body-md text-light-on-primary-container">
-            Licensed Community Pharmacy · Reg. #PH-40921-EG
+            Drug Licence: {pharmacy.licenceNumber}
           </p>
-          <p className="font-body text-body-md text-light-on-primary-container">420 Meadowbrook Ave, Suite 100</p>
+          <p className="font-body text-body-md text-light-on-primary-container">
+            {pharmacy.address}
+          </p>
+          <p className="font-body text-body-md text-light-on-primary-container">
+            Last updated: {pharmacy.lastUpdated}
+          </p>
         </div>
         <div className="flex flex-col gap-gutter-xs">
           <span className="font-label text-label-md text-light-on-primary-container">Navigation</span>
@@ -34,10 +40,10 @@ export default function Footer() {
         <div className="flex flex-col gap-gutter-xs md:items-end">
           <span className="font-label text-label-md text-light-on-primary-container">Pharmacist Desk</span>
           <p className="font-mono text-mono-sm tabular-nums text-light-on-primary">
-            (555) 234-8910 · Mon–Sat 8AM–10PM
+            {pharmacy.phone} · {pharmacy.openingTimes}
           </p>
           <p className="font-body text-body-md text-light-on-primary-container">
-            pharmacist@evergreenmedical.org
+            {pharmacy.email}
           </p>
         </div>
       </div>

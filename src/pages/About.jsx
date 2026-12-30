@@ -35,16 +35,16 @@ const team = [
 export default function About() {
   return (
     <>
-      <section className="bg-light-primary py-section px-gutter-md md:px-gutter-lg">
+      <section className="bg-light-surface-container-lowest border-b border-light-outline-variant py-section px-gutter-md md:px-gutter-lg">
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
           <div className="lg:col-span-6 flex flex-col gap-gutter-md">
-            <span className="font-label text-label-md text-light-on-primary-container">
+            <span className="font-label text-label-md text-light-primary">
               Established 2014 · Licensed Community Pharmacy
             </span>
-            <h1 className="font-headline text-display-lg-mobile md:text-display-lg text-light-on-primary text-balance">
+            <h1 className="font-headline text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance">
               Transparent Medicine Provenance &amp; Clinical Care
             </h1>
-            <p className="font-body text-body-lg text-light-on-primary-container text-pretty max-w-prose">
+            <p className="font-body text-body-lg text-light-on-surface-variant text-pretty max-w-prose">
               Evergreen Medical was founded on a simple standard: patients and clinicians deserve
               direct visibility into what is on the shelf, who manufactured it, and when every batch
               expires.
