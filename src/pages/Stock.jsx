@@ -12,7 +12,7 @@ const sortOptions = [
   { value: 'mfg-desc', label: 'Sort: Newest Manufacture' },
 ];
 
-const itemImage = 'https://lh3.googleusercontent.com/aida/ALJJyrBYOOFkAKpeW_ZJjv_tJxRh_0CiRH2mG9Nz9_KbQtyf3TCZSKd-_3ZFUp7flvANi__OMthhi4gO_7CO29zoYc8FTp5GnCVoDG0l7rqIWO1JyI2czNhd7E5PQT187PHo9x2ToUeewMPuxPPi1CWfpPZ1EhHmfpDExlz0Y3zP5jlxWYH0SGEdt-zXx4tXr0Td3pTXKd1Wgjs-52Ch92M3io7b1WpZBxMKcYLro8-8-6vvuTxpYjdzxZ16Lg';
+const itemImage = '/images/stock-medicine.svg';
 
 export default function Stock() {
   const { items, lastSync, syncStock, restock } = useStock();
@@ -77,26 +77,26 @@ export default function Stock() {
   const modeButtonClass = (active) =>
     `px-gutter-md py-gutter-xs rounded font-label text-label-md transition-colors duration-state-change ${
       active
-        ? 'bg-light-on-primary text-light-primary'
+        ? 'bg-light-primary text-light-on-primary'
         : 'text-light-on-surface-variant hover:text-light-on-surface'
     }`;
 
   const viewButtonClass = (active) =>
     `inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded font-label text-label-md transition-colors duration-state-change ${
       active
-        ? 'bg-light-on-primary text-light-primary'
+        ? 'bg-light-primary text-light-on-primary'
         : 'text-light-on-surface-variant hover:text-light-on-surface'
     }`;
 
   return (
     <div className="py-gutter-xl px-gutter-md md:px-gutter-lg">
       <div className="max-w-7xl mx-auto flex flex-col gap-gutter-lg">
-        <div className="bg-light-primary border border-light-outline-variant rounded p-gutter-lg flex flex-col lg:flex-row lg:items-center justify-between gap-gutter-md">
+        <div className="bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-lg flex flex-col lg:flex-row lg:items-center justify-between gap-gutter-md">
           <div>
-            <h1 className="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-primary">
+            <h1 className="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface">
               Live Medical Stock &amp; Batch Inventory
             </h1>
-            <p className="font-body text-body-md text-light-on-primary-container text-balance">
+            <p className="font-body text-body-md text-light-on-surface-variant text-balance">
               Frontend-simulated live database view showing medicines, vaccines, tablets, and medical
               supplies with manufacturer, manufacture date, and expiry date.
             </p>
