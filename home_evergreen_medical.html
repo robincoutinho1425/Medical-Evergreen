@@ -1,0 +1,487 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home — Evergreen Medical</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#146C43',
+        'on-success': '#FFFFFF',
+        'success-container': '#D1F2E0',
+        'on-success-container': '#0B462A',
+        'warning': '#9A5B00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFF0D4',
+        'on-warning-container': '#5E3600',
+        'info': '#0E5A7A',
+        'on-info': '#FFFFFF',
+        'info-container': '#D6EFFA',
+        'on-info-container': '#083A50',
+        'light-primary': '#00432E',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0F5C42',
+        'light-on-primary-container': '#8CD2B1',
+        'light-secondary': '#4A6457',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#CAE6D6',
+        'light-on-secondary-container': '#243B30',
+        'light-tertiary': '#622825',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#7E3E3A',
+        'light-on-tertiary-container': '#FFB0A9',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F7FAF6',
+        'light-on-background': '#191C1A',
+        'light-surface': '#F7FAF6',
+        'light-surface-dim': '#D8DBD7',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F4F0',
+        'light-surface-container': '#ECEFEA',
+        'light-surface-container-high': '#E6E9E5',
+        'light-surface-container-highest': '#E0E3DF',
+        'light-on-surface': '#191C1A',
+        'light-surface-variant': '#DBE5DD',
+        'light-on-surface-variant': '#3F4943',
+        'light-outline': '#707973',
+        'light-outline-variant': '#BFC9C1',
+        'light-inverse-surface': '#2D312F',
+        'light-inverse-on-surface': '#EFF1ED',
+        'light-inverse-primary': '#8FD5B4',
+        'dark-primary': '#8FD5B4',
+        'dark-on-primary': '#003826',
+        'dark-primary-container': '#0F5C42',
+        'dark-on-primary-container': '#8CD2B1',
+        'dark-secondary': '#B1CDBD',
+        'dark-on-secondary': '#1D352A',
+        'dark-secondary-container': '#354E42',
+        'dark-on-secondary-container': '#A3BFAF',
+        'dark-tertiary': '#FFB3AD',
+        'dark-on-tertiary': '#551F1C',
+        'dark-tertiary-container': '#7E3E3A',
+        'dark-on-tertiary-container': '#FFB0A9',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#101412',
+        'dark-on-background': '#E0E3DF',
+        'dark-surface': '#101412',
+        'dark-surface-dim': '#101412',
+        'dark-surface-bright': '#363A37',
+        'dark-surface-container-lowest': '#0B0F0D',
+        'dark-surface-container-low': '#191C1A',
+        'dark-surface-container': '#1D201E',
+        'dark-surface-container-high': '#272B28',
+        'dark-surface-container-highest': '#323633',
+        'dark-on-surface': '#E0E3DF',
+        'dark-surface-variant': '#3F4943',
+        'dark-on-surface-variant': '#BFC9C1',
+        'dark-outline': '#89938C',
+        'dark-outline-variant': '#3F4943',
+        'dark-inverse-surface': '#E0E3DF',
+        'dark-inverse-on-surface': '#2D312F',
+        'dark-inverse-primary': '#236A4F',
+      },
+      borderRadius: {
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '4px',
+        'lg': '6px',
+        'xl': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"PT Serif"', 'sans-serif'],
+        'headline': ['"PT Serif"', 'sans-serif'],
+        'title': ['"PT Sans"', 'sans-serif'],
+        'body': ['"PT Sans"', 'sans-serif'],
+        'label': ['"PT Sans"', 'sans-serif'],
+        'mono': ['"PT Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '700' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=PT+Serif:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=PT+Mono&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes pulseRing {
+      0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(11, 70, 42, 0.45); }
+      70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(11, 70, 42, 0); }
+      100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(11, 70, 42, 0); }
+    }
+    .animate-fade-up { animation: fadeUp 0.42s cubic-bezier(0.16, 1, 0.3, 1) both; }
+    .animate-live-dot { animation: pulseRing 2.2s infinite; }
+    @media (prefers-reduced-motion: reduce) {
+      .animate-fade-up, .animate-live-dot { animation: none !important; }
+      * { transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Clinical Info Bar -->
+    <div class="bg-light-primary text-light-on-primary py-gutter-xs px-gutter-md md:px-gutter-lg">
+      <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-gutter-sm">
+        <p class="font-body text-body-md flex items-center gap-gutter-xs">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">schedule</span>
+          <span>Mon–Sat 8:00 AM – 10:00 PM · Sun 9:00 AM – 6:00 PM</span>
+        </p>
+        <p class="font-body text-body-md flex items-center gap-gutter-xs">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">call</span>
+          <span>Pharmacist Desk: <span class="font-mono text-mono-sm tabular-nums">(555) 234-8910</span></span>
+        </p>
+      </div>
+    </div>
+
+    <!-- Shared Header & Navigation -->
+    <header class="bg-light-surface-container-lowest border-b border-light-outline-variant sticky top-0 z-40">
+      <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-lg h-16 flex items-center justify-between gap-gutter-md">
+        <a href="../home/Home.html" class="flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true" class="shrink-0">
+            <rect width="32" height="32" rx="4" fill="#00432E"></rect>
+            <path d="M14 7H18V14H25V18H18V25H14V18H7V14H14V7Z" fill="#FFFFFF"></path>
+            <path d="M23 7C19.5 7 17.5 9 17.5 12.5C21 12.5 23 10.5 23 7Z" fill="#8CD2B1"></path>
+          </svg>
+          <span class="font-headline text-title-lg text-light-primary" data-design-text-token="title-lg">Evergreen Medical</span>
+        </a>
+
+        <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-gutter-xl">
+          <a href="../home/Home.html" aria-current="page" class="font-label text-label-lg text-light-primary border-b-2 border-light-primary py-gutter-xs">Home</a>
+          <a href="../stock/Stock.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary py-gutter-xs transition-colors duration-state-change">Stock</a>
+          <a href="../about/About.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary py-gutter-xs transition-colors duration-state-change">About</a>
+          <a href="../contact-us/ContactUs.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary py-gutter-xs transition-colors duration-state-change">Contact Us</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm">
+          <!-- COMPONENT: button-primary -->
+          <a href="../stock/Stock.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="hidden sm:inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm min-h-[40px] rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">View Live Stock</span>
+          </a>
+
+          <!-- COMPONENT: button-icon -->
+          <button id="mobile-menu-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Toggle navigation menu" aria-expanded="false" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Navigation Drawer -->
+      <div id="mobile-nav" hidden class="md:hidden border-t border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-md">
+        <nav aria-label="Mobile Navigation" class="flex flex-col gap-gutter-sm">
+          <a href="../home/Home.html" aria-current="page" class="px-gutter-sm py-gutter-sm rounded bg-light-surface-container text-light-primary font-label text-label-lg">Home</a>
+          <a href="../stock/Stock.html" class="px-gutter-sm py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-lg">Stock</a>
+          <a href="../about/About.html" class="px-gutter-sm py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-lg">About</a>
+          <a href="../contact-us/ContactUs.html" class="px-gutter-sm py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-lg">Contact Us</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <!-- Asymmetric Split Hero -->
+      <section class="bg-light-surface-container-lowest border-b border-light-outline-variant py-section px-gutter-md md:px-gutter-lg">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <div class="lg:col-span-6 flex flex-col gap-gutter-lg animate-fade-up">
+            <div class="flex items-center gap-gutter-sm">
+              <!-- COMPONENT: badge-success -->
+              <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">
+                <span class="w-2 h-2 rounded-full bg-on-success-container animate-live-dot" aria-hidden="true"></span>
+                <span data-design-text-token="label-sm">Live Inventory Connected</span>
+              </span>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant">Updated 2026-12-30</span>
+            </div>
+
+            <h1 class="font-headline text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance" data-design-text-token="display-lg">
+              Clinical Pharmacy with Verified Live Stock
+            </h1>
+
+            <p class="font-body text-body-lg text-light-on-surface-variant text-pretty max-w-prose" data-design-text-token="body-lg">
+              Check real-time availability of medicines, cold-chain vaccines, tablets, and medical supplies—complete with manufacturer, manufacture date, and expiry verification before you visit.
+            </p>
+
+            <!-- Quick Stock Search Form -->
+            <form id="hero-search-form" class="bg-light-surface border border-light-outline-variant rounded p-gutter-md flex flex-col sm:flex-row gap-gutter-sm transition-colors duration-200 focus-within:border-light-primary">
+              <div class="relative flex-1 flex items-center">
+                <span class="material-symbols-outlined text-light-on-surface-variant text-[20px] absolute left-3 pointer-events-none" aria-hidden="true">search</span>
+                <input id="hero-search-input" type="search" placeholder="Search medicine, vaccine, or manufacturer..." aria-label="Search live medical stock" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest pl-10 pr-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none transition-colors duration-150">
+              </div>
+              <a id="hero-search-link" href="../stock/Stock.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-[40px] rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-all duration-150">
+                <span data-design-text-token="label-lg">Check Stock</span>
+              </a>
+            </form>
+
+            <div class="flex flex-wrap items-center gap-gutter-md">
+              <a href="../stock/Stock.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm min-h-[40px] rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container active:scale-[0.98] transition-all duration-150">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">inventory_2</span>
+                <span data-design-text-token="label-lg">Open Full Stock Catalog</span>
+              </a>
+              <a href="../contact-us/ContactUs.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-[40px] rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-primary font-label text-label-lg hover:bg-light-surface-container-low hover:border-light-primary active:scale-[0.98] transition-all duration-150">
+                <span data-design-text-token="label-lg">Contact Pharmacist</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Visual + Live Snapshot -->
+          <div class="lg:col-span-6 flex flex-col gap-gutter-md animate-fade-up" style="animation-delay: 90ms;">
+            <div class="group border border-light-outline-variant rounded overflow-hidden bg-light-surface-container-low">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAiHXrKB3DV1hekaKVvfdDaUj3TVOXezJlOsK4zzyxCcTTx-BWiErPt_vSZiGR-RtxQ0eBX1aXEG1ZvuUWr7m3NR94t1WZ22N--N9V0FoSC65ujb-1qhzKz7HbusjjjDz0MFEdYZg7pZ_8O3AVoCr8_Xnc8JonnDd3U0EKvfDbayYeHDCPvWF5Sd8X1elh4_Ks3Qz_euNWyuv-7akuowThtEWC_LGQiq-QW91ntJShjhgt9BVeCZlX1" alt="Evergreen Medical clinical pharmacy interior with organized medicine shelves" class="w-full h-72 md:h-80 object-cover group-hover:scale-[1.03] transition-transform duration-300">
+            </div>
+            <div class="grid grid-cols-3 gap-gutter-md">
+              <div class="bg-light-surface border border-light-outline-variant rounded p-gutter-md hover:-translate-y-0.5 hover:border-light-primary transition-all duration-200">
+                <p class="font-mono text-title-lg tabular-nums text-light-primary" data-design-text-token="title-lg" data-count-to="148">148</p>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Active Batches</p>
+              </div>
+              <div class="bg-light-surface border border-light-outline-variant rounded p-gutter-md hover:-translate-y-0.5 hover:border-light-primary transition-all duration-200">
+                <p class="font-mono text-title-lg tabular-nums text-light-primary" data-design-text-token="title-lg" data-count-to="24">24</p>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Cold-Chain Vaccines</p>
+              </div>
+              <div class="bg-light-surface border border-light-outline-variant rounded p-gutter-md hover:-translate-y-0.5 hover:border-light-primary transition-all duration-200">
+                <p class="font-mono text-title-lg tabular-nums text-light-primary" data-design-text-token="title-lg">100%</p>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Expiry Verified</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Stock Categories -->
+      <section class="py-section px-gutter-md md:px-gutter-lg animate-fade-up" style="animation-delay: 140ms;">
+        <div class="max-w-7xl mx-auto flex flex-col gap-gutter-lg">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-md">
+            <div>
+              <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Browse by Stock Category</h2>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Select a department to inspect live quantities, manufacturers, and batch expiry dates.</p>
+            </div>
+            <a href="../stock/Stock.html" class="group font-label text-label-lg text-light-primary hover:underline inline-flex items-center gap-gutter-xs">
+              <span>View all categories</span>
+              <span class="material-symbols-outlined text-[18px] group-hover:translate-x-0.5 transition-transform duration-150" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch">
+            <!-- COMPONENT: card-interactive -->
+            <a href="../stock/Stock.html?cat=Medicines" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group h-full bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-lg flex flex-col justify-between gap-gutter-md hover:-translate-y-0.5 hover:border-light-primary hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-all duration-200">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Medicines &amp; Syrups</h3>
+                <span class="material-symbols-outlined text-light-primary text-[22px] group-hover:scale-110 transition-transform duration-200" aria-hidden="true">medication</span>
+              </header>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Liquid formulations, antibiotics, and prescription therapeutics.</p>
+            </a>
+
+            <a href="../stock/Stock.html?cat=Vaccines" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group h-full bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-lg flex flex-col justify-between gap-gutter-md hover:-translate-y-0.5 hover:border-light-primary hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-all duration-200">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Vaccines &amp; Cold-Chain</h3>
+                <span class="material-symbols-outlined text-light-primary text-[22px] group-hover:scale-110 transition-transform duration-200" aria-hidden="true">vaccines</span>
+              </header>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">2°C–8°C temperature-logged immunization vials and boosters.</p>
+            </a>
+
+            <a href="../stock/Stock.html?cat=Tablets" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group h-full bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-lg flex flex-col justify-between gap-gutter-md hover:-translate-y-0.5 hover:border-light-primary hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-all duration-200">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Tablets &amp; Capsules</h3>
+                <span class="material-symbols-outlined text-light-primary text-[22px] group-hover:scale-110 transition-transform duration-200" aria-hidden="true">pill</span>
+              </header>
+              <p class="font-body text-body-md text-light-on-surface-variant text-balance" data-design-text-token="body-md">Oral prescription and OTC strips with verified batch dates.</p>
+            </a>
+
+            <a href="../stock/Stock.html?cat=Supplies" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group h-full bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-lg flex flex-col justify-between gap-gutter-md hover:-translate-y-0.5 hover:border-light-primary hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-all duration-200">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Medical Supplies</h3>
+                <span class="material-symbols-outlined text-light-primary text-[22px] group-hover:scale-110 transition-transform duration-200" aria-hidden="true">medical_services</span>
+              </header>
+              <p class="font-body text-body-md text-light-on-surface-variant text-balance" data-design-text-token="body-md">Diagnostics, sterile consumables, and clinical care kits.</p>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Featured Live Stock Preview -->
+      <section class="pb-section px-gutter-md md:px-gutter-lg">
+        <div class="max-w-7xl mx-auto flex flex-col gap-gutter-md">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm">
+            <div>
+              <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Recent Stock Snapshot</h2>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Sample live records from our pharmacy inventory. Open the Stock page for full filtering and staff sync.</p>
+            </div>
+            <a href="../stock/Stock.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm min-h-[40px] rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-primary font-label text-label-lg hover:bg-light-surface-container-low transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Inspect Full Table</span>
+            </a>
+          </div>
+
+          <!-- COMPONENT: table-interactive -->
+          <div data-component-id="table-interactive" data-component-type="table" data-component-variant="interactive" class="bg-light-surface-container-lowest border border-light-outline-variant rounded overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-light-surface-container border-b border-light-outline-variant">
+                <tr>
+                  <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-variant"><span data-design-text-token="label-md">Item &amp; Category</span></th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-variant"><span data-design-text-token="label-md">Company / Manufacturer</span></th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-variant"><span data-design-text-token="label-md">Mfg. Date</span></th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-variant"><span data-design-text-token="label-md">Exp. Date</span></th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-variant"><span data-design-text-token="label-md">Status</span></th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-light-outline-variant">
+                <tr class="hover:bg-light-surface-container-low">
+                  <td class="px-gutter-md py-gutter-sm">
+                    <div class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Amoxicillin 500mg Capsules</div>
+                    <div class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Tablets</div>
+                  </td>
+                  <td class="px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Cipla Ltd.</td>
+                  <td class="px-gutter-md py-gutter-sm font-mono text-mono-md tabular-nums text-light-on-surface" data-design-text-token="mono-md">2025-08-14</td>
+                  <td class="px-gutter-md py-gutter-sm font-mono text-mono-md tabular-nums text-light-on-surface" data-design-text-token="mono-md">2027-08-13</td>
+                  <td class="px-gutter-md py-gutter-sm">
+                    <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">In Stock</span>
+                  </td>
+                </tr>
+                <tr class="hover:bg-light-surface-container-low">
+                  <td class="px-gutter-md py-gutter-sm">
+                    <div class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Hepatitis B Recombinant Vaccine</div>
+                    <div class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Vaccines</div>
+                  </td>
+                  <td class="px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Serum Institute</td>
+                  <td class="px-gutter-md py-gutter-sm font-mono text-mono-md tabular-nums text-light-on-surface" data-design-text-token="mono-md">2025-11-02</td>
+                  <td class="px-gutter-md py-gutter-sm font-mono text-mono-md tabular-nums text-light-on-surface" data-design-text-token="mono-md">2027-11-01</td>
+                  <td class="px-gutter-md py-gutter-sm">
+                    <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">In Stock</span>
+                  </td>
+                </tr>
+                <tr class="hover:bg-light-surface-container-low">
+                  <td class="px-gutter-md py-gutter-sm">
+                    <div class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Insulin Glargine 100 IU/mL Pen</div>
+                    <div class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Medicines</div>
+                  </td>
+                  <td class="px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Sanofi Aventis</td>
+                  <td class="px-gutter-md py-gutter-sm font-mono text-mono-md tabular-nums text-light-on-surface" data-design-text-token="mono-md">2025-03-18</td>
+                  <td class="px-gutter-md py-gutter-sm font-mono text-mono-md tabular-nums text-light-on-surface" data-design-text-token="mono-md">2027-02-28</td>
+                  <td class="px-gutter-md py-gutter-sm">
+                    <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm" data-design-text-token="label-sm">Expiring Soon</span>
+                  </td>
+                </tr>
+                <tr class="hover:bg-light-surface-container-low">
+                  <td class="px-gutter-md py-gutter-sm">
+                    <div class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Digital Blood Pressure Monitor</div>
+                    <div class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Medical Supplies</div>
+                  </td>
+                  <td class="px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Omron Healthcare</td>
+                  <td class="px-gutter-md py-gutter-sm font-mono text-mono-md tabular-nums text-light-on-surface" data-design-text-token="mono-md">2026-01-10</td>
+                  <td class="px-gutter-md py-gutter-sm font-mono text-mono-md tabular-nums text-light-on-surface" data-design-text-token="mono-md">2031-01-09</td>
+                  <td class="px-gutter-md py-gutter-sm">
+                    <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">In Stock</span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Shared Footer -->
+    <footer class="bg-light-surface-container border-t border-light-outline-variant py-gutter-xl px-gutter-md md:px-gutter-lg">
+      <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-headline text-title-md text-light-primary">Evergreen Medical</span>
+          <p class="font-body text-body-md text-light-on-surface-variant">Licensed Community Pharmacy · Reg. #PH-40921-EG</p>
+          <p class="font-body text-body-md text-light-on-surface-variant">420 Meadowbrook Ave, Suite 100</p>
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-light-on-surface">Navigation</span>
+          <div class="flex flex-wrap gap-gutter-md">
+            <a href="../home/Home.html" class="font-body text-body-md text-light-on-surface-variant hover:text-light-primary">Home</a>
+            <a href="../stock/Stock.html" class="font-body text-body-md text-light-on-surface-variant hover:text-light-primary">Stock</a>
+            <a href="../about/About.html" class="font-body text-body-md text-light-on-surface-variant hover:text-light-primary">About</a>
+            <a href="../contact-us/ContactUs.html" class="font-body text-body-md text-light-on-surface-variant hover:text-light-primary">Contact Us</a>
+          </div>
+        </div>
+        <div class="flex flex-col gap-gutter-xs md:items-end">
+          <span class="font-label text-label-md text-light-on-surface">Pharmacist Desk</span>
+          <p class="font-mono text-mono-sm tabular-nums text-light-on-surface-variant">(555) 234-8910 · Mon–Sat 8AM–10PM</p>
+          <p class="font-body text-body-md text-light-on-surface-variant">pharmacist@evergreenmedical.org</p>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileNav = document.getElementById('mobile-nav');
+    if (mobileMenuBtn && mobileNav) {
+      mobileMenuBtn.addEventListener('click', () => {
+        const isOpen = !mobileNav.hidden;
+        mobileNav.hidden = isOpen;
+        mobileMenuBtn.setAttribute('aria-expanded', String(!isOpen));
+      });
+    }
+
+    const heroSearchInput = document.getElementById('hero-search-input');
+    const heroSearchLink = document.getElementById('hero-search-link');
+    if (heroSearchInput && heroSearchLink) {
+      heroSearchInput.addEventListener('input', () => {
+        const q = heroSearchInput.value.trim();
+        heroSearchLink.setAttribute('href', q ? `../stock/Stock.html?q=${encodeURIComponent(q)}` : '../stock/Stock.html');
+      });
+    }
+  </script>
+
+
+</body></html>
